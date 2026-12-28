@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tabletop Barbers, Sligo (demo)</title>
+<meta name="description" content="Demo website for a made-up barbershop in Sligo, in English and Irish: prices, opening hours and booking.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181c);--ink:light-dark(#17181c,#f5f5f7);--soft:light-dark(#5b5d66,#b3b5bf);--line:light-dark(#dedfe4,#3a3c45);--alt:light-dark(#f1f1f4,#212329);--red:#dc2a26}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:750;font-stretch:112%;letter-spacing:-.025em;line-height:1.03;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px)}
+p,figure,dl,dd{margin:0}a{color:inherit}
+.in{max-width:1200px;margin:auto;padding-inline:max(18px,4vw)}
+.band{padding-block:clamp(56px,8vw,104px)}
+button,.btn,input{font:inherit}button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:99px;background:var(--red);color:#fff;font-weight:650;padding:0 28px;text-decoration:none;transition:background .15s}
+.btn:hover{background:#b91f1c}
+:focus-visible{outline:3px solid #5b8dff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.note{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:5;background:#17181c;color:#fff}
+header .in{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font-weight:750;font-stretch:112%;font-size:19px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:28px}nav a{text-decoration:none;padding:12px 0;color:#d5d6dc}nav a:hover{color:#fff}
+.lang{display:flex;background:#33353d;border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:#fff;border-radius:99px;min-height:44px;min-width:48px;font-size:15px;font-weight:600}
+.lang [aria-pressed=true]{background:#fff;color:#17181c}
+.hero{background:#17181c;color:#fff;position:relative;overflow:hidden}
+.hero .in{position:relative;display:grid;grid-template-columns:1.1fr minmax(0,430px);gap:clamp(28px,8vw,120px);align-items:center;padding-block:clamp(40px,6vw,84px)}
+.hero h1{font-size:clamp(44px,7.4vw,92px)}
+.lead{font-size:20px;color:#d5d6dc;margin:22px 0 28px;max-width:32ch}
+.open{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:22px}.open::before{content:"";width:10px;height:10px;border-radius:9px;background:#45d483}.open.shut::before{background:#ff6d68}
+.pole{position:absolute;top:-60px;bottom:-60px;left:52%;width:clamp(90px,11vw,150px);transform:rotate(9deg);border-radius:99px;overflow:hidden;background:#f6f6f8}
+.pole i{position:absolute;inset:-160px 0;background:repeating-linear-gradient(-38deg,#f6f6f8 0 26px,#dc2a26 26px 52px,#f6f6f8 52px 78px,#2450b8 78px 104px);animation:up 9s linear infinite}
+.pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.78),rgba(10,10,14,.12) 26%,rgba(255,255,255,.62) 38%,rgba(255,255,255,0) 50%,rgba(10,10,14,.3) 74%,rgba(10,10,14,.88))}
+@keyframes up{to{transform:translateY(-131.98px)}}
+.card{position:relative;background:#fff;color:#17181c;border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:18px}
+.card h2{font-size:28px}
+fieldset{border:0;margin:0;padding:0}legend,label{font-weight:600;font-size:15px;padding:0;margin-bottom:8px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{border:0;background:#eeeef2;color:#17181c;border-radius:12px;min-height:44px;padding:4px 13px;font-size:15px;font-weight:500}
+.opts button:hover{background:#dfe0e6}.opts [aria-pressed=true]{background:#17181c;color:#fff}
+#o-day{display:grid;grid-template-columns:repeat(5,1fr)}#o-day button{padding:7px 0;line-height:1.2}#o-day b{display:block;font-size:19px}
+#name{width:100%;min-height:50px;border:1.5px solid #b9bac4;border-radius:12px;background:#fff;color:#17181c;padding:0 14px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}.sum b{font-size:26px}
+.card .btn{width:100%}#out:empty{display:none}#out{background:#e6f6ec;color:#10472a;border-radius:12px;padding:12px 14px;font-size:16px}
+@media(max-width:860px){nav{display:none}.hero .in{grid-template-columns:1fr;padding-top:44px}.hero h1{max-width:7.5em}.txt{padding-right:21vw}.lead{font-size:18px}.pole{left:auto;right:4px;width:76px;bottom:auto;height:620px}}
+</style>
+<p class="note" data-t="note">Demo site for a made-up barbershop. Prices and details are samples.</p>
+<header><div class="in"><a class="logo" href="#top">Tabletop Barbers</a>
+<nav><a href="#prices" data-t="hPrices">Prices</a><a href="#fades" data-t="nFades">Fades</a><a href="#hours" data-t="nHours">Hours</a></nav>
+<div class="lang" role="group" aria-label="Language / Teanga"><button id="l-en" aria-pressed="true" aria-label="English">EN</button><button id="l-ga" aria-pressed="false" aria-label="Gaeilge">GA</button></div></div></header>
+<main id="top">
+<section class="hero"><div class="pole" aria-hidden="true"><i></i></div><div class="in">
+<div class="txt"><p class="open" id="open"></p><h1 data-t="h1">Sharp cuts in Sligo</h1><p class="lead" data-t="lead">Book a chair in a few taps, or just walk in.</p><a class="btn" href="#prices" data-t="see">See prices</a></div>
+<form class="card" id="book"><h2 data-t="hBook">Book a chair</h2>
+<fieldset><legend data-t="fSvc">Service</legend><div class="opts" id="o-svc"></div></fieldset>
+<fieldset><legend data-t="fDay">Day</legend><div class="opts" id="o-day"></div></fieldset>
+<fieldset><legend data-t="fTime">Time</legend><div class="opts" id="o-time"></div></fieldset>
+<div><label for="name" data-t="fName">Your name</label><input id="name" autocomplete="given-name" required></div>
+<p class="sum"><span id="sum"></span><b id="cost"></b></p>
+<button class="btn" id="send" data-t="send">Request this time</button><p id="out" role="status"></p></form></div></section>
+
+<style>
+.split{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(28px,6vw,90px)}@media(max-width:860px){.split{grid-template-columns:1fr}}
+.sub{color:var(--soft);margin-top:14px;max-width:34ch}
+#plist button{display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:center;width:100%;text-align:left;background:none;color:inherit;border:0;border-bottom:1px solid var(--line);padding:18px 0;transition:padding .15s}
+#plist button:hover{padding-left:12px}#plist span{font-size:clamp(20px,2.6vw,26px);font-weight:600}#plist small{display:block;font-size:15px;font-weight:400;color:var(--soft)}#plist b{font-size:clamp(28px,3.6vw,40px);font-weight:700;font-stretch:112%}
+</style>
+<section class="band" id="prices"><div class="in split"><div><h2 data-t="hPrices">Prices</h2><p class="sub" data-t="pSub">Tap a service to add it to your booking.</p></div><div id="plist"></div></div></section>
+
+<style>
+#fades{background:var(--alt)}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.three figure{background:var(--bg);border-radius:24px;overflow:hidden}.three svg{display:block;width:100%;background:#dc2a26}
+.three figure:nth-child(2) svg{background:#2450b8}.three figure:nth-child(3) svg{background:#c3c7d3}
+figcaption{padding:18px 20px 24px}figcaption b{font-size:22px;display:block}figcaption span{color:var(--soft)}
+@media(max-width:700px){.three{grid-template-columns:1fr}.three figure{display:grid;grid-template-columns:130px 1fr;align-items:center}.three svg{height:100%}}
+</style>
+<section class="band" id="fades"><div class="in"><h2 data-t="hFades">Low, mid or high?</h2><p class="sub" data-t="fSub">Not sure what to ask for? Point at one of these.</p><div class="three" id="flist"></div></div></section>
+
+<style>
+dl div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.now{font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,110px)}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two h2{margin-bottom:24px}.tel{display:block;font-size:clamp(30px,4.4vw,48px);font-weight:700;font-stretch:112%;letter-spacing:-.02em;margin:14px 0}
+footer{background:#17181c;color:#d5d6dc;padding:28px 0;font-size:15px}
+.bar{display:none}@media(max-width:860px){.bar{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px}.bar .call{background:var(--alt);color:var(--ink)}.bar .btn{padding:0 12px}}
+</style>
+<section class="band" id="hours"><div class="in two"><div><h2 data-t="hHours">Opening hours</h2><dl id="hlist"></dl></div>
+<div><h2 data-t="hFind">Find us</h2><p data-t="addr">12 Sample Street, Sligo</p><a class="tel" href="tel:0715550100">071 555 0100</a><p class="sub" data-t="walk">No appointment? Come in anyway and we'll fit you in when a chair is free.</p></div></div></section>
+</main>
+<footer><div class="in">Tabletop Barbers · <span data-t="foot">Demo site, not a real business</span></div></footer>
+<div class="bar"><a class="btn call" href="tel:0715550100" data-t="call">Call</a><a class="btn" href="#book" data-t="hBook">Book a chair</a></div>
+
+<script>
+{
+const T={en:{note:"Demo site for a made-up barbershop. Prices and details are samples.",hPrices:"Prices",nFades:"Fades",nHours:"Hours",h1:"Sharp cuts in Sligo",lead:"Book a chair in a few taps, or just walk in.",see:"See prices",hBook:"Book a chair",fSvc:"Service",fDay:"Day",fTime:"Time",fName:"Your name",send:"Request this time",pSub:"Tap a service to add it to your booking.",hFades:"Low, mid or high?",fSub:"Not sure what to ask for? Point at one of these.",hHours:"Opening hours",hFind:"Find us",addr:"12 Sample Street, Sligo",walk:"No appointment? Come in anyway and we'll fit you in when a chair is free.",foot:"Demo site, not a real business",call:"Call",closed:"Closed",min:"min",till:h=>`Open today until ${h}:00`,shut:"Closed now, book for later",
+days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ab:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],svc:["Haircut","Skin fade","Beard trim","Haircut and beard","Hot towel shave","Kids' cut (under 12)"],
+fades:[["Low fade","Starts just above the ear. Tidy and easy to grow out."],["Mid fade","Starts around the temple. Sharp, but goes with anything."],["High fade","Starts near the top. The strongest contrast."]],ok:(n,s,d,t)=>`Thanks, ${n}. ${s}, ${d} at ${t}. This is a demo, so nothing was sent.`},
+ga:{note:"Suíomh samplach do shiopa bearbóra cumtha. Samplaí iad na praghsanna agus na sonraí.",hPrices:"Praghsanna",nFades:"Fades",nHours:"Uaireanta",h1:"Gruaig ghéar i Sligeach",lead:"Cuir cathaoir in áirithe go tapa, nó buail isteach.",see:"Féach na praghsanna",hBook:"Cuir in áirithe",fSvc:"Seirbhís",fDay:"Lá",fTime:"Am",fName:"D'ainm",send:"Iarr an t-am seo",pSub:"Roghnaigh seirbhís chun í a chur le d'áirithint.",hFades:"Íseal, meánach nó ard?",fSub:"Gan a bheith cinnte cad atá uait? Taispeáin ceann díobh seo dúinn.",hHours:"Uaireanta oscailte",hFind:"Cá bhfuilimid",addr:"12 Sráid Shamplach, Sligeach",walk:"Gan choinne? Tar isteach mar sin féin agus gheobhaimid áit duit nuair a bheidh cathaoir saor.",foot:"Suíomh samplach, ní fíorghnó é",call:"Glaoigh",closed:"Dúnta",min:"nóim",till:h=>`Oscailte inniu go dtí ${h}:00`,shut:"Dúnta anois, cuir in áirithe do lá eile",
+days:["Domhnach","Luan","Máirt","Céadaoin","Déardaoin","Aoine","Satharn"],ab:["Domh","Luan","Máirt","Céad","Déar","Aoine","Sath"],svc:["Bearradh gruaige","Skin fade","Bearradh féasóige","Gruaig agus féasóg","Bearradh le tuáille te","Bearradh do pháistí (faoi 12)"],
+fades:[["Fade íseal","Tosaíonn sé díreach os cionn na cluaise. Néata agus simplí."],["Fade meánach","Tosaíonn sé thart ar an uisinn. Géar, ach feileann sé do gach stíl."],["Fade ard","Tosaíonn sé gar don bharr. An chodarsnacht is láidre."]],ok:(n,s,d,t)=>`Go raibh maith agat, ${n}. ${s}, ${d}, ${t}. Sampla é seo, mar sin níor seoladh aon rud.`}};
+const P=[[18,30],[22,40],[12,15],[28,45],[25,30],[14,25]],H=[null,[9,18],[9,18],[9,18],[9,19],[9,19],[9,17]];
+const $=i=>document.getElementById(i),now=new Date();
+const slots=d=>{const h=H[d.getDay()],r=[];if(h)for(let m=h[0];m<h[1];m++){const t=new Date(d);t.setHours(m,0,0,0);if(t>new Date())r.push(String(m).padStart(2,"0")+":00")}return r};
+const dates=[];for(let i=0;dates.length<5;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(slots(d).length)dates.push(d)}
+let s={lang:"en",svc:0,day:0,time:"",name:"",sent:false};
+const G=[[108,168],[84,136],[56,108]];
+const head=i=>`<svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="g${i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${G[i][0]}" y2="${G[i][1]}"><stop stop-color="#1d1614"/><stop offset="1" stop-color="#1d1614" stop-opacity="0"/></linearGradient></defs><path fill="#e9b796" d="M64 230V180C40 160 28 130 30 98c2-48 36-76 78-76s66 28 66 62c0 10-2 14 0 22l14 26c2 5-2 8-10 8v12c2 4-1 7-2 10 1 6-2 8-3 12-1 12-13 16-33 13l-12-1v44z"/><path fill="url(#g${i})" d="M30 98c-1-56 36-86 80-86 42 0 70 24 67 56l-27-4c-3 14-6 26-9 40l-17 2-3 22-9 1c-3-26-22-26-23-9 0 22-10 42-26 58C40 158 30 130 30 98z"/><path fill="#1d1614" d="M36 74C42 34 74 10 112 10c44 0 70 24 66 58l-28-5c-40 8-80 0-114 11z"/><ellipse cx="102" cy="120" rx="12" ry="17" fill="#dfa582"/><path fill="none" stroke="#b97f60" stroke-width="3" stroke-linecap="round" d="M98 112q9-3 9 6t-7 10"/><path fill="none" stroke="#1d1614" stroke-width="4" stroke-linecap="round" d="M152 90h17M158 104h8"/></svg>`;
+const opt=(k,a,on)=>a.map((x,i)=>`<button type="button" data-k="${k}" data-v="${x[0]}" id="${k}-${i}" aria-pressed="${on===x[0]}">${x[1]}</button>`).join("");
+const draw=()=>{const t=T[s.lang],h=H[now.getDay()];document.documentElement.lang=s.lang;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+for(const l of["en","ga"])$("l-"+l).setAttribute("aria-pressed",s.lang===l);
+const isOpen=h&&now.getHours()>=h[0]&&now.getHours()<h[1];$("open").textContent=isOpen?t.till(h[1]):t.shut;$("open").classList.toggle("shut",!isOpen);
+$("plist").innerHTML=P.map((p,i)=>`<button type="button" data-pick="${i}"><span>${t.svc[i]}<small>${p[1]} ${t.min}</small></span><b>€${p[0]}</b></button>`).join("");
+$("flist").innerHTML=t.fades.map((f,i)=>`<figure>${head(i)}<figcaption><b>${f[0]}</b><span>${f[1]}</span></figcaption></figure>`).join("");
+$("hlist").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${d===now.getDay()?"now":""}"><dt>${t.days[d]}</dt><dd>${H[d]?`${H[d][0]}:00 – ${H[d][1]}:00`:t.closed}</dd></div>`).join("");
+const ts=slots(dates[s.day]);if(!ts.includes(s.time))s.time=ts[0]||"";
+$("o-svc").innerHTML=opt("svc",t.svc.map((x,i)=>[i,x]),s.svc);
+$("o-day").innerHTML=opt("day",dates.map((d,i)=>[i,`${t.ab[d.getDay()]}<b>${d.getDate()}</b>`]),s.day);
+$("o-time").innerHTML=opt("time",ts.map(x=>[x,x]),s.time);
+$("sum").textContent=`${t.svc[s.svc]}, ${P[s.svc][1]} ${t.min}`;$("cost").textContent="€"+P[s.svc][0];
+$("out").textContent=s.sent?t.ok(s.name,t.svc[s.svc],t.days[dates[s.day].getDay()],s.time):""};
+$("book").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k,id=b.id;s[k]=k==="time"?b.dataset.v:+b.dataset.v;s.sent=false;draw();$(id)?.focus({preventScroll:true})});
+$("plist").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;s.svc=+b.dataset.pick;s.sent=false;draw();$("book").scrollIntoView()});
+$("name").addEventListener("input",e=>{s.name=e.target.value;s.sent=false;$("out").textContent=""});
+$("book").addEventListener("submit",e=>{e.preventDefault();s.name=s.name.trim();if(!s.name)return;s.sent=true;draw()});
+for(const l of["en","ga"])$("l-"+l).addEventListener("click",()=>{s.lang=l;draw()});
+draw();
+}
+</script>
+</body>
+</html>

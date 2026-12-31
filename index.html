@@ -27,21 +27,30 @@ button,.btn,input{font:inherit}button{cursor:pointer}
 <body>
 <style>
 .note{background:var(--navy);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
-header{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--navy)}
+header{position:sticky;top:0;z-index:5;background:var(--now,var(--sky));color:var(--navy)}.night header{color:#fff}
 header .in{display:flex;align-items:center;gap:28px;min-height:68px}
 .logo{font-weight:750;font-stretch:112%;font-size:19px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
 nav{display:flex;gap:28px}nav a{text-decoration:none;padding:12px 0;color:inherit}nav a:hover{text-decoration:underline}
-.lang{display:flex;background:#6fabf0;border-radius:99px;padding:3px}
+.lang{display:flex;background:color-mix(in srgb,currentColor 16%,transparent);border-radius:99px;padding:3px}
 .lang button{border:0;background:none;color:inherit;border-radius:99px;min-height:44px;min-width:48px;font-size:15px;font-weight:600}
 .lang [aria-pressed=true]{background:#fff;color:#17181c}
-.hero{background:var(--sky);color:var(--navy);overflow:hidden}
-.hero .in{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:min(700px,84vh)}
-.hero h1{font-size:clamp(46px,5.4vw,74px)}.txt{position:relative;z-index:1;padding-block:40px;pointer-events:none}.txt a{pointer-events:auto}
-.cta{display:flex;flex-wrap:wrap;gap:10px}.btn.ghost{background:#fff;color:var(--navy)}.btn.ghost:hover{background:#e8f3ff}
-.lead{text-wrap:balance;font-size:clamp(19px,1.8vw,23px);margin:22px 0 28px;max-width:32ch}
-.open{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:22px}.open::before{content:"";width:10px;height:10px;border-radius:9px;background:#0b7a43}.open.shut::before{background:#c51d19}
-.stage{position:relative;width:clamp(420px,56vw,780px);aspect-ratio:1/.95;margin:-20px 0 -20px -5vw}
-.pole{position:absolute;top:8%;bottom:8%;left:39%;width:22%;transform:rotate(17deg);border-radius:99px;overflow:hidden;background:#f6f6f8}
+.story{position:relative;background:var(--now,var(--sky));color:var(--navy);touch-action:pan-y}
+.stage{--h:calc(100vh - 68px);position:sticky;top:68px;height:var(--h);margin-bottom:calc(-1*var(--h));pointer-events:none;z-index:1;overflow:hidden}
+@supports(height:1lvh){.stage{--h:calc(100lvh - 68px)}}
+#pole3d{width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}.live #pole3d{opacity:1}
+.scene{height:100vh;height:100svh;min-height:560px;margin-bottom:45vh;position:relative}.scene:last-child{margin-bottom:0}
+.scene .in{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:96px 40px}
+.big{font-weight:800;font-stretch:112%;letter-spacing:-.045em;line-height:.9;font-size:clamp(50px,8.2vw,132px);max-width:6.4em;text-wrap:balance}
+.meta{font-size:clamp(20px,2.4vw,32px);font-weight:600;margin:22px 0 26px;display:flex;align-items:baseline;gap:.6em}.meta b{font-size:2em;font-weight:800;letter-spacing:-.03em}
+.first{height:calc(100vh - 104px);height:calc(100svh - 104px);margin-bottom:calc(45vh + 104px)}.first .in{padding-bottom:28px;justify-content:flex-start;align-items:stretch;padding-top:clamp(20px,4vh,48px)}
+.first h1{text-align:center;line-height:.86;letter-spacing:-.05em;font-weight:800;font-size:min(13.4vw,34vh,230px);white-space:nowrap;margin-inline:-3vw}:lang(ga) .first h1{font-size:min(11.2vw,30vh,190px)}
+.first h1 span{display:block}.first h1 span+span{font-size:.42em;letter-spacing:-.03em;margin-top:.18em}
+.foot{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start}
+.right .in{align-items:flex-end;text-align:right}.last{color:#fff}.last .in{justify-content:flex-start;align-items:center;text-align:center;padding-top:clamp(96px,15vh,170px)}.last .big{max-width:9em;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.btn.ghost{background:#fff;color:var(--navy)}.scene .btn{min-height:56px;font-size:18px}.btn.ghost:hover{background:#e8f3ff}
+.lead{text-wrap:balance;font-size:clamp(18px,1.6vw,22px);margin:0 0 20px;max-width:24ch}
+.open{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:12px}.open::before{content:"";width:10px;height:10px;border-radius:9px;background:#0b7a43}.open.shut::before{background:#c51d19}
+.pole{position:absolute;top:46%;height:70%;left:50%;width:clamp(90px,14vw,170px);transform:translateX(-50%) rotate(8deg);border-radius:99px;overflow:hidden;background:#f6f6f8}
 .pole i{position:absolute;inset:-160px 0;background:repeating-linear-gradient(-38deg,#f6f6f8 0 26px,#dc2a26 26px 52px,#f6f6f8 52px 78px,#2450b8 78px 104px);animation:up 9s linear infinite}
 .pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,60,.4),rgba(10,20,60,.05) 26%,rgba(255,255,255,.62) 38%,rgba(255,255,255,0) 50%,rgba(10,20,60,.15) 74%,rgba(10,20,60,.5))}
 @keyframes up{to{transform:translateY(-131.98px)}}
@@ -56,21 +65,24 @@ fieldset{border:0;margin:0;padding:0}legend,label{font-weight:600;font-size:15px
 #name{width:100%;min-height:50px;border:1.5px solid #b9bac4;border-radius:12px;background:#fff;color:#17181c;padding:0 14px}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}.sum b{font-size:26px}
 .card .btn{width:100%}#out:empty{display:none}#out{background:#e6f6ec;color:#10472a;border-radius:12px;padding:12px 14px;font-size:16px}
-#pole3d{position:absolute;inset:-12.5% -14%;width:128%;height:125%;opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab}#pole3d:active{cursor:grabbing}
-.live #pole3d{opacity:1}.live .pole{visibility:hidden}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}}.txt>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}.txt h1{animation-delay:.08s}.txt .lead{animation-delay:.16s}.txt .cta{animation-delay:.24s}
+.live .pole{visibility:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}.first h1 span,.foot{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}.first h1 span+span{animation-delay:.1s}.foot{animation-delay:.2s}
 .opts button,.btn{transition:background .15s,transform .15s}.opts button:active,.btn:active{transform:scale(.95)}
 @keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03)}}#out:not(:empty){animation:pop .35s ease-out}
-@media(max-width:860px){nav{display:none}.hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.txt{padding-block:40px 0}.stage{width:108vw;max-width:620px;margin:-14px 0 6px -8vw}}
+@media(max-width:860px){nav{display:none}.scene .in,.right .in{justify-content:flex-start;align-items:flex-start;text-align:left;padding-top:104px}.big{font-size:clamp(46px,14.5vw,96px)}.meta{margin:14px 0 16px}
+.first .in{padding-top:22px;align-items:stretch}.first h1{font-size:14vw;margin-inline:-6px}:lang(ga) .first h1{font-size:11.8vw}.foot{margin-top:20px;align-items:center;text-align:center}.foot .cta{justify-content:center}.last .in{align-items:center;text-align:center}}
 </style>
 <p class="note" data-t="note">Demo site for a made-up barbershop. Prices and details are samples.</p>
 <header><div class="in"><a class="logo" href="#top">Tabletop Barbers</a>
 <nav><a href="#prices" data-t="hPrices">Prices</a><a href="#fades" data-t="nFades">Fades</a><a href="#hours" data-t="nHours">Hours</a></nav>
 <div class="lang" role="group" aria-label="Language / Teanga"><button id="l-en" aria-pressed="true" aria-label="English">EN</button><button id="l-ga" aria-pressed="false" aria-label="Gaeilge">GA</button></div></div></header>
 <main id="top">
-<section class="hero"><div class="in">
-<div class="txt"><p class="open" id="open"></p><h1 data-t="h1">Sharp cuts in Sligo</h1><p class="lead" data-t="lead">Book a chair in a few taps, or just walk in.</p><div class="cta"><a class="btn" href="#book" data-t="hBook">Book a chair</a><a class="btn ghost" href="#prices" data-t="see">See prices</a></div></div>
-<div class="stage" aria-hidden="true"><div class="pole"><i></i></div><canvas id="pole3d"></canvas></div></div></section>
+<section class="story"><div class="stage" aria-hidden="true"><canvas id="pole3d"></canvas></div>
+<div class="scene first"><div class="pole" aria-hidden="true"><i></i></div><div class="in"><h1><span data-t="h1a">Sharp cuts</span> <span data-t="h1b">in Sligo</span></h1>
+<div class="foot"><p class="open" id="open"></p><p class="lead" data-t="lead">Book a chair in a few taps, or just walk in.</p><div class="cta"><a class="btn" href="#book" data-t="hBook">Book a chair</a><a class="btn ghost" href="#prices" data-t="see">See prices</a></div></div></div></div>
+<div class="scene"><div class="in" data-show="0"></div></div>
+<div class="scene right"><div class="in" data-show="4"></div></div>
+<div class="scene last"><div class="in"><h2 class="big" data-t="ready">Your chair is ready</h2><a class="btn" href="#book" data-t="hBook">Book a chair</a></div></div></section>
 <section id="booking"><div class="in">
 <form class="card" id="book"><h2 data-t="hBook">Book a chair</h2>
 <fieldset><legend data-t="fSvc">Service</legend><div class="opts" id="o-svc"></div></fieldset>
@@ -112,10 +124,10 @@ footer{background:#17181c;color:#d5d6dc;padding:28px 0;font-size:15px}
 
 <script>
 {
-const T={en:{note:"Demo site for a made-up barbershop. Prices and details are samples.",hPrices:"Prices",nFades:"Fades",nHours:"Hours",h1:"Sharp cuts in Sligo",lead:"Book a chair in a few taps, or just walk in.",see:"See prices",hBook:"Book a chair",fSvc:"Service",fDay:"Day",fTime:"Time",fName:"Your name",send:"Request this time",pSub:"Tap a service to add it to your booking.",hFades:"Low, mid or high?",fSub:"Not sure what to ask for? Point at one of these.",hHours:"Opening hours",hFind:"Find us",addr:"12 Sample Street, Sligo",walk:"No appointment? Come in anyway and we'll fit you in when a chair is free.",foot:"Demo site, not a real business",call:"Call",closed:"Closed",min:"min",till:h=>`Open today until ${h}:00`,shut:"Closed now, book for later",
+const T={en:{note:"Demo site for a made-up barbershop. Prices and details are samples.",hPrices:"Prices",nFades:"Fades",nHours:"Hours",h1a:"Sharp cuts",h1b:"in Sligo",ready:"Your chair is ready",lead:"Book a chair in a few taps, or just walk in.",see:"See prices",hBook:"Book a chair",fSvc:"Service",fDay:"Day",fTime:"Time",fName:"Your name",send:"Request this time",pSub:"Tap a service to add it to your booking.",hFades:"Low, mid or high?",fSub:"Not sure what to ask for? Point at one of these.",hHours:"Opening hours",hFind:"Find us",addr:"12 Sample Street, Sligo",walk:"No appointment? Come in anyway and we'll fit you in when a chair is free.",foot:"Demo site, not a real business",call:"Call",closed:"Closed",min:"min",till:h=>`Open today until ${h}:00`,shut:"Closed now, book for later",
 days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ab:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],svc:["Haircut","Skin fade","Beard trim","Haircut and beard","Hot towel shave","Kids' cut (under 12)"],
 fades:[["Low fade","Starts just above the ear. Tidy and easy to grow out."],["Mid fade","Starts around the temple. Sharp, but goes with anything."],["High fade","Starts near the top. The strongest contrast."]],ok:(n,s,d,t)=>`Thanks, ${n}. ${s}, ${d} at ${t}. This is a demo, so nothing was sent.`},
-ga:{note:"Suíomh samplach do shiopa bearbóra cumtha. Samplaí iad na praghsanna agus na sonraí.",hPrices:"Praghsanna",nFades:"Fades",nHours:"Uaireanta",h1:"Gruaig ghéar i Sligeach",lead:"Cuir cathaoir in áirithe go tapa, nó buail isteach.",see:"Féach na praghsanna",hBook:"Cuir in áirithe",fSvc:"Seirbhís",fDay:"Lá",fTime:"Am",fName:"D'ainm",send:"Iarr an t-am seo",pSub:"Roghnaigh seirbhís chun í a chur le d'áirithint.",hFades:"Íseal, meánach nó ard?",fSub:"Gan a bheith cinnte cad atá uait? Taispeáin ceann díobh seo dúinn.",hHours:"Uaireanta oscailte",hFind:"Cá bhfuilimid",addr:"12 Sráid Shamplach, Sligeach",walk:"Gan choinne? Tar isteach mar sin féin agus gheobhaimid áit duit nuair a bheidh cathaoir saor.",foot:"Suíomh samplach, ní fíorghnó é",call:"Glaoigh",closed:"Dúnta",min:"nóim",till:h=>`Oscailte inniu go dtí ${h}:00`,shut:"Dúnta anois, cuir in áirithe do lá eile",
+ga:{note:"Suíomh samplach do shiopa bearbóra cumtha. Samplaí iad na praghsanna agus na sonraí.",hPrices:"Praghsanna",nFades:"Fades",nHours:"Uaireanta",h1a:"Gruaig ghéar",h1b:"i Sligeach",ready:"Tá do chathaoir réidh",lead:"Cuir cathaoir in áirithe go tapa, nó buail isteach.",see:"Féach na praghsanna",hBook:"Cuir in áirithe",fSvc:"Seirbhís",fDay:"Lá",fTime:"Am",fName:"D'ainm",send:"Iarr an t-am seo",pSub:"Roghnaigh seirbhís chun í a chur le d'áirithint.",hFades:"Íseal, meánach nó ard?",fSub:"Gan a bheith cinnte cad atá uait? Taispeáin ceann díobh seo dúinn.",hHours:"Uaireanta oscailte",hFind:"Cá bhfuilimid",addr:"12 Sráid Shamplach, Sligeach",walk:"Gan choinne? Tar isteach mar sin féin agus gheobhaimid áit duit nuair a bheidh cathaoir saor.",foot:"Suíomh samplach, ní fíorghnó é",call:"Glaoigh",closed:"Dúnta",min:"nóim",till:h=>`Oscailte inniu go dtí ${h}:00`,shut:"Dúnta anois, cuir in áirithe do lá eile",
 days:["Domhnach","Luan","Máirt","Céadaoin","Déardaoin","Aoine","Satharn"],ab:["Domh","Luan","Máirt","Céad","Déar","Aoine","Sath"],svc:["Bearradh gruaige","Skin fade","Bearradh féasóige","Gruaig agus féasóg","Bearradh le tuáille te","Bearradh do pháistí (faoi 12)"],
 fades:[["Fade íseal","Tosaíonn sé díreach os cionn na cluaise. Néata agus simplí."],["Fade meánach","Tosaíonn sé thart ar an uisinn. Géar, ach feileann sé do gach stíl."],["Fade ard","Tosaíonn sé gar don bharr. An chodarsnacht is láidre."]],ok:(n,s,d,t)=>`Go raibh maith agat, ${n}. ${s}, ${d}, ${t}. Sampla é seo, mar sin níor seoladh aon rud.`}};
 const P=[[18,30],[22,40],[12,15],[28,45],[25,30],[14,25]],H=[null,[9,18],[9,18],[9,18],[9,19],[9,19],[9,17]];
@@ -130,6 +142,7 @@ const draw=()=>{const t=T[s.lang],h=H[now.getDay()];document.documentElement.lan
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
 for(const l of["en","ga"])$("l-"+l).setAttribute("aria-pressed",s.lang===l);
 const isOpen=h&&now.getHours()>=h[0]&&now.getHours()<h[1];$("open").textContent=isOpen?t.till(h[1]):t.shut;$("open").classList.toggle("shut",!isOpen);
+document.querySelectorAll("[data-show]").forEach(e=>{const i=+e.dataset.show;e.innerHTML=`<h2 class="big">${t.svc[i]}</h2><p class="meta"><b>€${P[i][0]}</b>${P[i][1]} ${t.min}</p><button type="button" class="btn" data-pick="${i}">${t.hBook}</button>`});
 $("plist").innerHTML=P.map((p,i)=>`<button type="button" data-pick="${i}"><span>${t.svc[i]}<small>${p[1]} ${t.min}</small></span><b>€${p[0]}</b></button>`).join("");
 $("flist").innerHTML=t.fades.map((f,i)=>`<figure>${head(i)}<figcaption><b>${f[0]}</b><span>${f[1]}</span></figcaption></figure>`).join("");
 $("hlist").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${d===now.getDay()?"now":""}"><dt>${t.days[d]}</dt><dd>${H[d]?`${H[d][0]}:00 – ${H[d][1]}:00`:t.closed}</dd></div>`).join("");
@@ -140,7 +153,7 @@ $("o-time").innerHTML=opt("time",ts.map(x=>[x,x]),s.time);
 $("sum").textContent=`${t.svc[s.svc]}, ${P[s.svc][1]} ${t.min}`;$("cost").textContent="€"+P[s.svc][0];
 $("out").textContent=s.sent?t.ok(s.name,t.svc[s.svc],t.days[dates[s.day].getDay()],s.time):""};
 $("book").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k,id=b.id;s[k]=k==="time"?b.dataset.v:+b.dataset.v;s.sent=false;draw();$(id)?.focus({preventScroll:true})});
-$("plist").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;s.svc=+b.dataset.pick;s.sent=false;draw();$("book").scrollIntoView()});
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;s.svc=+b.dataset.pick;s.sent=false;draw();$("book").scrollIntoView()});
 $("name").addEventListener("input",e=>{s.name=e.target.value;s.sent=false;$("out").textContent=""});
 $("book").addEventListener("submit",e=>{e.preventDefault();s.name=s.name.trim();if(!s.name)return;s.sent=true;draw()});
 for(const l of["en","ga"])$("l-"+l).addEventListener("click",()=>{s.lang=l;draw()});
@@ -149,7 +162,7 @@ draw();
 </script>
 <script>
 // 3D loads after the page is ready, so it never slows down the text
-addEventListener("load",()=>{if(navigator.connection&&navigator.connection.saveData)return;const add=(s,next)=>{const e=document.createElement("script");e.src=s;e.onload=next||null;document.body.append(e)};add("three.min.js",()=>add("scene.js?v=2"))});
+addEventListener("load",()=>{if(navigator.connection&&navigator.connection.saveData)return;const add=(s,next)=>{const e=document.createElement("script");e.src=s;e.onload=next||null;document.body.append(e)};add("three.min.js",()=>add("scene.js?v=3"))});
 </script>
 </body>
 </html>

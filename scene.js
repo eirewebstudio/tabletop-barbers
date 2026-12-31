@@ -73,8 +73,8 @@
     cam.aspect = w / h; cam.updateProjectionMatrix();
     const unit = 2 * cam.position.z * Math.tan(cam.fov * Math.PI / 360) / h; // world units per CSS pixel
     const phone = w <= 860, card = document.getElementById("book").getBoundingClientRect(), left = canvas.getBoundingClientRect().left;
-    const px = phone ? w - Math.min(58, w * 0.14) : card.left - left - Math.max(96, h * 0.13);
-    const tall = phone ? 370 : h * 0.9;
+    const tall = phone ? 370 : Math.min(h * 0.9, w * 0.56);
+    const px = phone ? w - Math.min(58, w * 0.14) : card.left - left - tall * 0.125;
     pole.position.set((px - w / 2) * unit, phone ? (h / 2 - 205) * unit : 0, 0);
     pole.scale.setScalar(tall * unit / FULL); tilt = phone ? 0.1 : 0.15;
   };

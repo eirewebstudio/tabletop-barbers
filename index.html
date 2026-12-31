@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17181c);--ink:light-dark(#17181c,#f5f5f7);--soft:light-dark(#5b5d66,#b3b5bf);--line:light-dark(#dedfe4,#3a3c45);--alt:light-dark(#f1f1f4,#212329);--red:#dc2a26}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181c);--ink:light-dark(#17181c,#f5f5f7);--soft:light-dark(#5b5d66,#b3b5bf);--line:light-dark(#dedfe4,#3a3c45);--alt:light-dark(#f1f1f4,#212329);--red:#dc2a26;--sky:#9ccbff;--navy:#0f1f4d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -26,25 +26,28 @@ button,.btn,input{font:inherit}button{cursor:pointer}
 </head>
 <body>
 <style>
-.note{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
-header{position:sticky;top:0;z-index:5;background:#17181c;color:#fff}
+.note{background:var(--navy);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--navy)}
 header .in{display:flex;align-items:center;gap:28px;min-height:68px}
 .logo{font-weight:750;font-stretch:112%;font-size:19px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
-nav{display:flex;gap:28px}nav a{text-decoration:none;padding:12px 0;color:#d5d6dc}nav a:hover{color:#fff}
-.lang{display:flex;background:#33353d;border-radius:99px;padding:3px}
-.lang button{border:0;background:none;color:#fff;border-radius:99px;min-height:44px;min-width:48px;font-size:15px;font-weight:600}
+nav{display:flex;gap:28px}nav a{text-decoration:none;padding:12px 0;color:inherit}nav a:hover{text-decoration:underline}
+.lang{display:flex;background:#6fabf0;border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:inherit;border-radius:99px;min-height:44px;min-width:48px;font-size:15px;font-weight:600}
 .lang [aria-pressed=true]{background:#fff;color:#17181c}
-.hero{background:#17181c;color:#fff;position:relative;overflow:hidden}
-.hero .in{position:relative;display:grid;grid-template-columns:1.1fr minmax(0,430px);gap:clamp(28px,8vw,120px);align-items:center;padding-block:clamp(40px,6vw,84px)}
-.hero h1{font-size:clamp(44px,6.5vw,82px)}
-.lead{font-size:20px;color:#d5d6dc;margin:22px 0 28px;max-width:32ch}
-.open{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:22px}.open::before{content:"";width:10px;height:10px;border-radius:9px;background:#45d483}.open.shut::before{background:#ff6d68}
-.pole{position:absolute;top:-60px;bottom:-60px;left:52%;width:clamp(90px,11vw,150px);transform:rotate(9deg);border-radius:99px;overflow:hidden;background:#f6f6f8}
+.hero{background:var(--sky);color:var(--navy);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:min(700px,84vh)}
+.hero h1{font-size:clamp(46px,5.4vw,74px)}.txt{position:relative;z-index:1;padding-block:40px;pointer-events:none}.txt a{pointer-events:auto}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.btn.ghost{background:#fff;color:var(--navy)}.btn.ghost:hover{background:#e8f3ff}
+.lead{text-wrap:balance;font-size:clamp(19px,1.8vw,23px);margin:22px 0 28px;max-width:32ch}
+.open{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:22px}.open::before{content:"";width:10px;height:10px;border-radius:9px;background:#0b7a43}.open.shut::before{background:#c51d19}
+.stage{position:relative;width:clamp(420px,56vw,780px);aspect-ratio:1/.95;margin:-20px 0 -20px -5vw}
+.pole{position:absolute;top:8%;bottom:8%;left:39%;width:22%;transform:rotate(17deg);border-radius:99px;overflow:hidden;background:#f6f6f8}
 .pole i{position:absolute;inset:-160px 0;background:repeating-linear-gradient(-38deg,#f6f6f8 0 26px,#dc2a26 26px 52px,#f6f6f8 52px 78px,#2450b8 78px 104px);animation:up 9s linear infinite}
-.pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.78),rgba(10,10,14,.12) 26%,rgba(255,255,255,.62) 38%,rgba(255,255,255,0) 50%,rgba(10,10,14,.3) 74%,rgba(10,10,14,.88))}
+.pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,60,.4),rgba(10,20,60,.05) 26%,rgba(255,255,255,.62) 38%,rgba(255,255,255,0) 50%,rgba(10,20,60,.15) 74%,rgba(10,20,60,.5))}
 @keyframes up{to{transform:translateY(-131.98px)}}
-.card{position:relative;background:#fff;color:#17181c;border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:18px}
-.card h2{font-size:28px}
+#booking{background:var(--navy);padding-block:clamp(40px,6vw,80px)}
+.card{background:#fff;color:#17181c;border-radius:28px;padding:clamp(22px,4vw,48px);display:grid;gap:22px}
+@media(min-width:861px){.card{grid-template-columns:1fr 1fr;gap:26px clamp(32px,6vw,80px);grid-template-areas:"h h" "svc day" "svc time" "name time" "sum send" "out out";align-items:start}.card h2{grid-area:h}.card fieldset:nth-of-type(1){grid-area:svc}.card fieldset:nth-of-type(2){grid-area:day}.card fieldset:nth-of-type(3){grid-area:time}.card>div:not(.opts){grid-area:name}.sum{grid-area:sum;align-self:center}.card .btn{grid-area:send}#out{grid-area:out}}
 fieldset{border:0;margin:0;padding:0}legend,label{font-weight:600;font-size:15px;padding:0;margin-bottom:8px;display:block}
 .opts{display:flex;flex-wrap:wrap;gap:7px}
 .opts button{border:0;background:#eeeef2;color:#17181c;border-radius:12px;min-height:44px;padding:4px 13px;font-size:15px;font-weight:500}
@@ -53,22 +56,22 @@ fieldset{border:0;margin:0;padding:0}legend,label{font-weight:600;font-size:15px
 #name{width:100%;min-height:50px;border:1.5px solid #b9bac4;border-radius:12px;background:#fff;color:#17181c;padding:0 14px}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}.sum b{font-size:26px}
 .card .btn{width:100%}#out:empty{display:none}#out{background:#e6f6ec;color:#10472a;border-radius:12px;padding:12px 14px;font-size:16px}
-#pole3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab}#pole3d:active{cursor:grabbing}
-.live #pole3d{opacity:1}.live .pole{display:none}
-.hero .in,.txt{pointer-events:none}.txt a,.card{pointer-events:auto}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}}.txt>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}.txt h1{animation-delay:.08s}.txt .lead{animation-delay:.16s}.txt .btn{animation-delay:.24s}.card{animation:rise .8s .2s cubic-bezier(.2,.8,.2,1) backwards}
+#pole3d{position:absolute;inset:-12.5% -14%;width:128%;height:125%;opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab}#pole3d:active{cursor:grabbing}
+.live #pole3d{opacity:1}.live .pole{visibility:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}.txt>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}.txt h1{animation-delay:.08s}.txt .lead{animation-delay:.16s}.txt .cta{animation-delay:.24s}
 .opts button,.btn{transition:background .15s,transform .15s}.opts button:active,.btn:active{transform:scale(.95)}
 @keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03)}}#out:not(:empty){animation:pop .35s ease-out}
-@media(min-width:861px) and (max-width:1120px){.hero h1{font-size:clamp(44px,5vw,56px)}.txt{padding-right:64px}}
-@media(max-width:860px){#pole3d{height:640px;bottom:auto}nav{display:none}.hero .in{grid-template-columns:1fr;padding-top:44px}.hero h1{max-width:7.5em}.txt{padding-right:21vw}.lead{font-size:18px}.pole{left:auto;right:4px;width:76px;bottom:auto;height:620px}}
+@media(max-width:860px){nav{display:none}.hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.txt{padding-block:40px 0}.stage{width:108vw;max-width:620px;margin:-14px 0 6px -8vw}}
 </style>
 <p class="note" data-t="note">Demo site for a made-up barbershop. Prices and details are samples.</p>
 <header><div class="in"><a class="logo" href="#top">Tabletop Barbers</a>
 <nav><a href="#prices" data-t="hPrices">Prices</a><a href="#fades" data-t="nFades">Fades</a><a href="#hours" data-t="nHours">Hours</a></nav>
 <div class="lang" role="group" aria-label="Language / Teanga"><button id="l-en" aria-pressed="true" aria-label="English">EN</button><button id="l-ga" aria-pressed="false" aria-label="Gaeilge">GA</button></div></div></header>
 <main id="top">
-<section class="hero"><div class="pole" aria-hidden="true"><i></i></div><canvas id="pole3d" aria-hidden="true"></canvas><div class="in">
-<div class="txt"><p class="open" id="open"></p><h1 data-t="h1">Sharp cuts in Sligo</h1><p class="lead" data-t="lead">Book a chair in a few taps, or just walk in.</p><a class="btn" href="#prices" data-t="see">See prices</a></div>
+<section class="hero"><div class="in">
+<div class="txt"><p class="open" id="open"></p><h1 data-t="h1">Sharp cuts in Sligo</h1><p class="lead" data-t="lead">Book a chair in a few taps, or just walk in.</p><div class="cta"><a class="btn" href="#book" data-t="hBook">Book a chair</a><a class="btn ghost" href="#prices" data-t="see">See prices</a></div></div>
+<div class="stage" aria-hidden="true"><div class="pole"><i></i></div><canvas id="pole3d"></canvas></div></div></section>
+<section id="booking"><div class="in">
 <form class="card" id="book"><h2 data-t="hBook">Book a chair</h2>
 <fieldset><legend data-t="fSvc">Service</legend><div class="opts" id="o-svc"></div></fieldset>
 <fieldset><legend data-t="fDay">Day</legend><div class="opts" id="o-day"></div></fieldset>
@@ -146,7 +149,7 @@ draw();
 </script>
 <script>
 // 3D loads after the page is ready, so it never slows down the text
-addEventListener("load",()=>{if(navigator.connection&&navigator.connection.saveData)return;const add=(s,next)=>{const e=document.createElement("script");e.src=s;e.onload=next||null;document.body.append(e)};add("three.min.js",()=>add("scene.js"))});
+addEventListener("load",()=>{if(navigator.connection&&navigator.connection.saveData)return;const add=(s,next)=>{const e=document.createElement("script");e.src=s;e.onload=next||null;document.body.append(e)};add("three.min.js",()=>add("scene.js?v=2"))});
 </script>
 </body>
 </html>
